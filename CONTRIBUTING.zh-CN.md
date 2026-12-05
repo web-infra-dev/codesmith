@@ -12,26 +12,26 @@
 
 ### 安装 Node.js
 
-我们推荐使用 Node.js 16 或 18。你可以通过以下命令查看当前使用的 Node.js 版本：
+需要使用 Node.js 22 或更高版本。你可以通过以下命令查看当前使用的 Node.js 版本：
 
 ```bash
 node -v
-#v16.18.0
+#v22.0.0
 ```
 
 如果你当前环境没有安装 Node.js，可以使用 [nvm](https://github.com/nvm-sh/nvm)或者 [fnm](https://github.com/Schniz/fnm) 来安装它。
 
-以下是如何通过 nvm 安装 Node.js 16 LTS 版本的示例：
+以下是如何通过 nvm 安装 Node.js 22 LTS 版本的示例：
 
 ```bash
-# 安装 Node.js 16 的 LTS 版本
-nvm install 16 --lts
+# 安装 Node.js 22 的 LTS 版本
+nvm install 22
 
-# 将新安装的 Node.js 16 设为默认版本
-nvm alias default 16
+# 将新安装的 Node.js 22 设为默认版本
+nvm alias default 22
 
-# 切换到新安装的 Node.js 16
-nvm use 16
+# 切换到新安装的 Node.js 22
+nvm use 22
 ```
 
 ### 安装 pnpm
