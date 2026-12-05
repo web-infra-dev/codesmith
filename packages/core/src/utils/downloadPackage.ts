@@ -7,7 +7,7 @@ import { execa } from '@modern-js/codesmith-utils/execa';
 import { fs } from '@modern-js/codesmith-utils/fs-extra';
 import { semver } from '@modern-js/codesmith-utils/semver';
 import axios from 'axios';
-import * as tar from 'tar';
+import { extract } from 'tar';
 import { fsExists } from './fsExists';
 import { getNpmTarballUrl } from './getNpmTarballUrl';
 import { getNpmVersion } from './getNpmVersion';
@@ -133,21 +133,7 @@ async function downloadAndDecompressTargz(
       });
     });
 
-    await new Promise<void>((resolve, reject) => {
-      fs.createReadStream(tempTgzFilePath)
-        .pipe(
-          tar.x({
-            strip: 1,
-            C: `${targetDir}`,
-          }),
-        )
-        .on('finish', () => {
-          resolve();
-        })
-        .on('error', (err: any) => {
-          reject(err);
-        });
-    });
+    await extract({ file: tempTgzFilePath, strip: 1, cwd: targetDir });
 
     // Clean up temporary file
     await fs.remove(tempTgzFilePath);
@@ -216,21 +202,7 @@ async function downloadWithNpmPack(
     }
 
     // Extract to target directory
-    await new Promise<void>((resolve, reject) => {
-      fs.createReadStream(tarballPath)
-        .pipe(
-          tar.x({
-            strip: 1,
-            C: targetDir,
-          }),
-        )
-        .on('finish', () => {
-          resolve();
-        })
-        .on('error', (err: any) => {
-          reject(err);
-        });
-    });
+    await extract({ file: tarballPath, strip: 1, cwd: targetDir });
   } finally {
     // Clean up temporary directory
     await fs.remove(tempDir);

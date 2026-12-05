@@ -17,11 +17,11 @@ own GitHub account and then [clone](https://help.github.com/articles/cloning-a-r
 
 ### Install Node.js
 
-We recommend using Node.js 16 or 18. You can check your currently used Node.js version with the following command:
+CodeSmith requires Node.js 22 or later. You can check your currently used Node.js version with the following command:
 
 ```bash
 node -v
-#v16.18.0
+#v22.0.0
 ```
 
 If you do not have Node.js installed in your current environment, you can use [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm) to install it.
@@ -30,13 +30,13 @@ Here is an example of how to install the Node.js 16 LTS version via nvm:
 
 ```bash
 # Install the LTS version of Node.js 16
-nvm install 16 --lts
+nvm install 22
 
 # Make the newly installed Node.js 16 as the default version
-nvm alias default 16
+nvm alias default 22
 
 # Switch to the newly installed Node.js 16
-nvm use 16
+nvm use 22
 ```
 
 ### Install pnpm

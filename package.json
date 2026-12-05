@@ -27,7 +27,7 @@
     "get-release-version": "cd scripts && pnpm run get-release-version"
   },
   "engines": {
-    "node": ">=14.17.6",
+    "node": ">=22",
     "pnpm": ">=8.0.0"
   },
   "packageManager": "pnpm@9.12.2",
